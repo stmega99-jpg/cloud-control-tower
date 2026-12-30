@@ -40,7 +40,7 @@ export function createScene(ctx) {
     if (event.lostCombo > 0) lost = 1;
     if (event.levelUp) {
       ctx.audio.play('combo');
-      effects.ripple(1650, HUD_H / 2, 40, 260, COMBO_COLORS[multiplier(event.combo) - 1]);
+      effects.ripple(1805, HUD_H / 2, 75, 260, COMBO_COLORS[multiplier(event.combo) - 1]);
     }
     if (hasTarget() && round.score >= ctx.config.targetScore && round.score - event.points < ctx.config.targetScore) {
       effects.burst(560, 70, 30, [COLORS.gold, COLORS.white], 460, ctx.config.targetIcon);
