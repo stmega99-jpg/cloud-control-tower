@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cloud Control Tower - Spectator board</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b1026; color: #ffffff; }
+    body { display: grid; place-items: center; }
+    pre { font: 32px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <!-- Stub: shows the last bus message. Owner: Session B. -->
+  <pre id="last">Waiting for the game window...</pre>
+  <script type="module">
+    import { createBus } from './src/shared/bus.js';
+
+    const last = document.getElementById('last');
+    const bus = createBus();
+    for (const type of ['live', 'result', 'config', 'boardChanged']) {
+      bus.on(type, (msg) => { last.textContent = JSON.stringify(msg, null, 2); });
+    }
+  </script>
+</body>
+</html>

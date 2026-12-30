@@ -1,0 +1,8 @@
+# Keep .idea and .junie committed (hackathon evidence), but drop personal IDE state
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/dictionaries/
+node_modules/
+.DS_Store
+Thumbs.db

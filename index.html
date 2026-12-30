@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cloud Control Tower</title>
+  <link rel="icon" href="data:,">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1026; }
+    body { display: grid; place-items: center; }
+    canvas {
+      display: block;
+      width: min(100vw, 100vh * 16 / 9);
+      aspect-ratio: 16 / 9;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1920" height="1080"></canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
