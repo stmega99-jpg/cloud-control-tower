@@ -2,7 +2,7 @@
 
 A 45-second arcade game where you run a sky control tower: your cloud agents fly back on three lanes, you land the clean ones and bounce the buggy ones, and the booth leaderboard shows who runs the calmest tower.
 
-> Status: playable end to end. Open items are marked TODO below.
+**Play it:** https://stmega99-jpg.github.io/cloud-control-tower/ (big screen: [spectator board](https://stmega99-jpg.github.io/cloud-control-tower/spectator.html))
 
 ## How to run
 
@@ -31,17 +31,16 @@ With Node.js installed, run `node --test`.
 
 ## How JetBrains tools were used
 
-Draft, based on the git history of 2026-12-31 and the files in this repository.
+All agent sessions (Claude Agent, Codex and Junie) ran in JetBrains Air inside WebStorm 2026.3, in parallel in the same folder. Times and co-author notes below come from the git history of 2026-12-31.
 
 - **One shared brief.** The rules (`.junie/AGENTS.md`), the design and an interface contract (`docs/CONTRACT.md`) give each part of the game its own folder, so several agents can work in the same working copy.
 - **Scaffold first.** A first commit set up the scene loop, the shared modules and stubs (co-authored by Claude Opus 5.6).
 - **Three parts side by side**, committed between 00:28 and 00:47 (UTC+9):
   - Game core and play scenes: commits co-authored by Claude Opus 5.6.
-  - Leaderboard and spectator board: TODO confirm which agent (these commits have no co-author line).
+  - Leaderboard and spectator board: built by Codex.
   - Attract mode, staff panel and sound: commits co-authored by Junie.
-- **Integration pass.** Claude Agent (Claude Sonnet 5.6) ran the tests, played the whole flow with the spectator window open in headless Chrome, fixed what it found and took the screenshots in `docs/screenshots/`.
-- **IDE.** The repository holds a WebStorm project (`.idea/`). TODO: confirm that the agents ran in JetBrains Air and describe how they were launched.
-- TODO: confirm what the team did by hand (design, review, merge decisions).
+- **Integration pass.** A Claude Agent session (Claude Sonnet 5.6) ran the tests, played the whole flow with the spectator window open in headless Chrome, fixed what it found and took the screenshots in `docs/screenshots/`.
+- **Human decisions.** A human chose the game idea, playtested it, decided to keep the current difficulty, and set the score floor at 0.
 
 ## Screenshots
 
