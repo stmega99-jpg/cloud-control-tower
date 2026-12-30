@@ -19,6 +19,7 @@ Booths need a game anyone understands in 5 seconds, that ends fast so the line m
 - Combo multiplier: x1 (0-9), x2 (10-19), x3 (20-29), x4 (30+).
 - Difficulty ramps every 10 s: faster fall, more clouds, more reds, sometimes two lanes at once.
 - Spawning is seeded per round so a round is fair but not identical.
+- Score never goes below 0.
 
 ## Flow (scenes)
 1. Attract mode (idle): auto-playing demo round with a ghost hand, top-5 board, "press any lane" pulse. Returns here after 20 s idle anywhere.
