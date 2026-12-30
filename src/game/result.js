@@ -72,7 +72,7 @@ export function createScene(ctx) {
       const target = ctx.config.targetScore;
       const hasTarget = Number.isFinite(target) && target > 0;
       const beaten = hasTarget && counted() && result.score >= target;
-      drawText(g, String(shown).replace('-', '−'), 960, 330, 230 + 40 * pop, beaten ? COLORS.gold : COLORS.white);
+      drawText(g, String(shown), 960, 330, 230 + 40 * pop, beaten ? COLORS.gold : COLORS.white);
 
       if (hasTarget) {
         g.fillStyle = COLORS.dim;

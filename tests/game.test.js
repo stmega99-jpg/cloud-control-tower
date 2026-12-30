@@ -54,7 +54,7 @@ test('scoring: points of every outcome', () => {
     const event = hit(round, kind, y);
     assert.equal(event.type, type);
     assert.equal(event.points, points);
-    assert.equal(round.score, points);
+    assert.equal(round.score, Math.max(0, points));
     assert.equal(round.clouds.length, 0);
   }
 });
@@ -62,13 +62,25 @@ test('scoring: points of every outcome', () => {
 test('scoring: a merged red costs 50, a missed blue costs only the combo', () => {
   const red = roundWith(['red', 0, RING_Y - GOOD_PX - 1]);
   red.combo = 12;
+  red.score = 200;
   assert.deepEqual(red.update(0.05).map((e) => e.type), ['merged']);
-  assert.deepEqual([red.score, red.combo, red.merged], [-50, 0, 1]);
+  assert.deepEqual([red.score, red.combo, red.merged], [150, 0, 1]);
 
   const blue = roundWith(['blue', 0, RING_Y + GOOD_PX - 1]);
   blue.combo = 12;
   const [event] = blue.update(0.05);
   assert.deepEqual([event.type, event.lostCombo, blue.score, blue.combo], ['miss', 12, 0, 0]);
+});
+
+test('scoring: penalties never take the score below zero', () => {
+  const round = roundWith(['red', 1, RING_Y - GOOD_PX - 1]);
+  round.score = 20;
+  assert.equal(hit(round, 'blue', 400).points, -30);
+  assert.equal(round.score, 0);
+  round.update(0.05);
+  assert.deepEqual([round.score, round.merged], [0, 1]);
+  hit(round);
+  assert.equal(round.score, 100); // no hidden debt to pay back
 });
 
 test('combo multiplier: steps at 10, 20 and 30, then stays x4', () => {

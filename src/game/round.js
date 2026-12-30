@@ -41,7 +41,7 @@ export function createRound({ seed, seconds, plan = planSpawns(seed, seconds) })
       points = POINTS[type] ?? 0; // penalties are never multiplied
       round.combo = 0;
     }
-    round.score += points;
+    round.score = Math.max(0, round.score + points); // never below zero
     if (type === 'perfect') round.perfects += 1;
     if (type === 'bounce') round.bounced += 1;
     if (type === 'merged') round.merged += 1;

@@ -56,7 +56,7 @@ export function createScene(ctx) {
     // Score, with the target line under it
     const { targetScore, targetIcon } = ctx.config;
     const target = hasTarget();
-    drawText(g, String(round.score).replace('-', '−'), 60, target ? 52 : 70, 84 + 8 * pulse, COLORS.white, 'left');
+    drawText(g, String(round.score), 60, target ? 52 : 70, 84 + 8 * pulse, COLORS.white, 'left');
     if (target) {
       const k = Math.min(1, Math.max(0, round.score / targetScore));
       g.fillStyle = COLORS.dim;
