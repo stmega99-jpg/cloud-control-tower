@@ -3,25 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cloud Control Tower - Spectator board</title>
+  <title>Cloud Control Tower · Spectator board</title>
   <link rel="icon" href="data:,">
-  <style>
-    html, body { margin: 0; height: 100%; background: #0b1026; color: #ffffff; }
-    body { display: grid; place-items: center; }
-    pre { font: 32px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
-  </style>
+  <link rel="stylesheet" href="./src/board/spectator.css">
+  <script type="module" src="./src/board/spectator.js"></script>
 </head>
 <body>
-  <!-- Stub: shows the last bus message. Owner: Session B. -->
-  <pre id="last">Waiting for the game window...</pre>
-  <script type="module">
-    import { createBus } from './src/shared/bus.js';
+  <main>
+    <header>
+      <h1>
+        <svg viewBox="0 0 82 44" aria-hidden="true">
+          <path fill="#69eaff" d="M31 12H0l7 7h18zm-9 11H9l7 7h5zm2 11h-6l7 7h11z"/>
+          <path fill="white" d="M39 41a14 14 0 0 1-1-28 18 18 0 0 1 35 3 13 13 0 0 1-6 25Z"/>
+          <path fill="#2872de" d="m46 26 8-11 8 11-8-4zm0 9 8-11 8 11-8-4z"/>
+        </svg>
+        Cloud Control <strong>Tower</strong>
+      </h1>
+      <time></time>
+    </header>
 
-    const last = document.getElementById('last');
-    const bus = createBus();
-    for (const type of ['live', 'result', 'config', 'boardChanged']) {
-      bus.on(type, (msg) => { last.textContent = JSON.stringify(msg, null, 2); });
-    }
-  </script>
+    <section class="round" aria-label="Current round">
+      <canvas width="800" height="420" aria-hidden="true"></canvas>
+      <div class="line">
+        <span id="status">Standby</span>
+        <span class="clock">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="13" r="9"/><path d="M12 8v5l3 2M10 1h4M19 6l2-2"/>
+          </svg>
+          <span id="timer">–:––</span>
+        </span>
+      </div>
+      <div id="score">0</div>
+      <div class="combo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1h9l-7 9h6L6 24l3-10H4Z"/></svg>
+        <span id="combo">0×</span> <span id="combo-label">Combo</span>
+      </div>
+
+      <svg class="pilot" viewBox="0 0 300 250" aria-hidden="true">
+        <defs>
+          <linearGradient id="puff" x2="0" y2="1">
+            <stop stop-color="white" offset=".34"/><stop stop-color="#9bdeff" offset="1"/>
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-10 160 130)" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M13 104h52M42 125h34M5 144h47" stroke="white" opacity=".7" stroke-width="6"/>
+          <path fill="#ff704b" stroke="#a93846" stroke-width="6" d="M145 156Q89 193 27 161l17 25-26 9q72 32 127-12Z"/>
+          <path fill="url(#puff)" stroke="#103984" stroke-width="7"
+            d="M102 182a45 45 0 0 1-6-90 66 66 0 0 1 127-1 47 47 0 1 1 1 92q-61 32-122-1Z"/>
+          <path d="M112 82q16-35 55-33" fill="none" stroke="white" stroke-width="9"/>
+          <path d="M100 105h135" fill="none" stroke="#12346a" stroke-width="20"/>
+          <g fill="#113476" stroke="#ffcc48" stroke-width="9">
+            <circle cx="147" cy="108" r="28"/><circle cx="217" cy="108" r="28"/>
+          </g>
+          <path d="m134 110 13-13m57 13 13-13" stroke="#8bedff" stroke-width="8"/>
+          <path d="M169 146q12 16 25 0" fill="none" stroke="#12346a" stroke-width="7"/>
+          <path d="M109 179q45 15 96 3l-7 18q-50 14-94-4Z" fill="#ff704b" stroke="#a93846" stroke-width="5"/>
+        </g>
+        <path fill="#ffdf6d" d="m242 7 5 16 15 4-15 5-5 16-5-16-16-5 16-4zm22 159 4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+      </svg>
+      <div id="record" role="status" hidden></div>
+    </section>
+
+    <section class="leaders">
+      <div class="line">
+        <h2>
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="3" d="M8 7H2q0 10 10 11m12-11h6q0 10-10 11M16 20v7"/>
+            <path fill="currentColor" d="M7 3h18v7c0 16-18 16-18 0Zm4 22h10l3 5H8Z"/>
+          </svg>
+          Top 10
+        </h2>
+        <div class="period"><span id="today" class="active">Today</span><span id="all">All-time</span></div>
+      </div>
+      <table aria-label="Top 10 today">
+        <thead><tr><th>Rank</th><th>Pilot</th><th>Best combo</th><th>Score</th></tr></thead>
+        <tbody id="ranks"></tbody>
+      </table>
+    </section>
+
+    <section class="recent">
+      <h2>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M3 15a13 13 0 1 1 3 10M3 7v9h9m4-7v8l5 3"/>
+        </svg>
+        Last 5 results
+      </h2>
+      <table aria-label="Last five results, newest first">
+        <thead><tr><th>Pilot</th><th>Best combo</th><th>Score</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table>
+    </section>
+  </main>
 </body>
 </html>
