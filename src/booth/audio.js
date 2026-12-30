@@ -31,13 +31,16 @@ export function createAudio(config, environment = globalThis) {
   let context = null;
   let output = null;
 
-  function onInput() {
+  function onInput(event) {
+    // Browsers do not count a touch as a user gesture until the finger lifts.
+    if (event?.type === 'pointerdown' && event.pointerType === 'touch') return;
     activated = true;
     if (context?.state === 'suspended') context.resume().catch(() => {});
   }
 
   environment.addEventListener?.('keydown', onInput, true);
   environment.addEventListener?.('pointerdown', onInput, true);
+  environment.addEventListener?.('pointerup', onInput, true);
 
   function getContext() {
     if (context) return context;

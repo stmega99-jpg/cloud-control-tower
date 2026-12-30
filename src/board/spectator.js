@@ -3,6 +3,8 @@ import { loadBoard } from '../shared/storage.js';
 import { formatScore, latestResults, todayBoard } from './rankings.js';
 import { drawSky } from './sky.js';
 
+navigator.serviceWorker?.register('./sw.js').catch((err) => console.warn('Offline cache unavailable.', err));
+
 const bus = createBus();
 const get = id => document.getElementById(id);
 const sky = document.querySelector('canvas');
@@ -113,7 +115,7 @@ bus.on('boardChanged', () => {
   const previous = board;
   board = loadBoard();
   drawRanks();
-  if (board.length < previous.length) {
+  if (todayBoard(previous).length > 0 && todayBoard(board).length === 0) {
     // Staff cleared today's board.
     recent = latestResults(board);
     drawRecent();

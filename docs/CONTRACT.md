@@ -30,7 +30,7 @@ localStorage key "cc.config.v1":
 Export `loadConfig()`, `saveConfig(cfg)`, `DEFAULT_CONFIG`.
 
 ## Leaderboard storage (src/shared/storage.js)
-localStorage key "cc.board.v1": array of `{ initials:"ABC", score:Number, bestCombo:Number, ts:Number }`, max 50 kept, sorted by score desc.
+localStorage key "cc.board.v1": array of `{ initials:"ABC", score:Number, bestCombo:Number, ts:Number }`, sorted by score desc. Kept: the all-time top 50 plus today's top 50 (so at most 100), so the Today view never empties when the all-time board is full.
 Export `loadBoard()`, `addResult(entry)` (returns rank 1-based or null), `clearToday()`, `exportBoard()`.
 
 ## Bus (src/shared/bus.js)

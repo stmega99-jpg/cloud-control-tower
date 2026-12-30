@@ -112,5 +112,8 @@ bus.on('config', (msg) => {
   audio.setMuted(!config.sound);
 });
 
+// Lets the page reload without a network (see sw.js).
+navigator.serviceWorker?.register('./sw.js').catch((err) => console.warn('Offline cache unavailable.', err));
+
 go('attract');
 requestAnimationFrame(frame);

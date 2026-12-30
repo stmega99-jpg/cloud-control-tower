@@ -76,3 +76,20 @@ test('board: exportBoard returns the board as JSON text', () => {
   addResult(entry(100));
   assert.deepEqual(JSON.parse(exportBoard()), loadBoard());
 });
+
+test("board: today's result is kept when the all-time top 50 is full of older scores", () => {
+  for (let i = 0; i < 50; i++) addResult({ initials: 'OLD', score: 5000, bestCombo: 1, ts: 1 });
+  assert.equal(addResult({ initials: 'NOW', score: 900, bestCombo: 1 }), null);
+  assert.equal(loadBoard().length, 51);
+  assert.equal(loadBoard().at(-1).initials, 'NOW');
+});
+
+test('offline: sw.js lists every file the pages load', async () => {
+  const { readFileSync, readdirSync } = await import('node:fs');
+  const root = new URL('../', import.meta.url);
+  const sw = readFileSync(new URL('sw.js', root), 'utf8');
+  const sources = readdirSync(new URL('src/', root), { recursive: true })
+    .map((f) => `src/${f.replaceAll('\\', '/')}`)
+    .filter((f) => /\.(js|css)$/.test(f));
+  for (const file of ['index.html', 'spectator.html', ...sources]) assert.ok(sw.includes(`'${file}'`), file);
+});
