@@ -48,11 +48,11 @@ With Node.js installed, run `node --test`.
 
 ## How JetBrains tools were used
 
-All agent sessions (Claude Agent, Codex and Junie) ran in JetBrains Air inside WebStorm 2026.3, in parallel in the same folder. Times and co-author notes below come from the git history of 2026-12-31.
+The game was built by Claude Agent, Codex and Junie sessions in JetBrains Air inside WebStorm 2026.3, in parallel in the same folder. Times and co-author notes below come from the git history.
 
 - **One shared brief.** The rules (`.junie/AGENTS.md`), the design and an interface contract (`docs/CONTRACT.md`) give each part of the game its own folder, so several agents can work in the same working copy.
 - **Scaffold first.** A first commit set up the scene loop, the shared modules and stubs (co-authored by Claude Opus 5.6).
-- **Three parts side by side**, committed between 00:28 and 00:47:
+- **Three parts side by side**, committed within 20 minutes:
   - Game core and play scenes: commits co-authored by Claude Opus 5.6.
   - Leaderboard and spectator board: built by Codex.
   - Attract mode, staff panel and sound: commits co-authored by Junie.

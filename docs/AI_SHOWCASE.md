@@ -8,13 +8,13 @@ A working booth game took about 40 minutes of parallel agent work. Two attempts 
 
 ## 1. Build: four sessions, one folder
 
-| Step | Who | What |
+| Minutes from the first commit | Who | What |
 |---|---|---|
-| 00:22 | Claude Agent | Scaffold: scene loop, shared modules, stubs, interface contract |
-| 00:28-00:47 | Claude Agent, Codex, Junie, side by side | Game core; leaderboard and spectator board; attract mode, staff panel, sound |
-| 01:04 | Claude Agent | Integration: full flow in headless Chrome with the spectator window open |
+| 0 | Claude Agent | Scaffold: scene loop, shared modules, stubs, interface contract |
+| 6-25 | Claude Agent, Codex, Junie, side by side | Game core; leaderboard and spectator board; attract mode, staff panel, sound |
+| 42 | Claude Agent | Integration: full flow in headless Chrome with the spectator window open |
 
-Times are from the git history. All sessions ran in JetBrains Air inside WebStorm 2026.3.
+Times are from the git history. These sessions ran in JetBrains Air inside WebStorm 2026.3.
 
 What made parallel work in one folder possible: one rule file every agent reads, one folder per session, and a written contract for scene interface, messages and storage.
 
@@ -22,7 +22,7 @@ What the integration pass still found, none of it visible inside a single part: 
 
 ## 2. The verdict nobody wanted
 
-The first version worked and was judged "ordinary" by the author. The brief changed from "add features" to "change the play". Plans were written, and one agent was asked to attack them. A two-player co-op design lost in a paper test: one of the two roles had nothing to do for about two thirds of the round.
+The first version worked, but its play was ordinary. The brief changed from "add features" to "change the play". Plans were written, and one agent was asked to attack them. A two-player co-op design lost in a paper test: one of the two roles had nothing to do for about two thirds of the round.
 
 ## 3. The method for new ideas
 
@@ -32,7 +32,7 @@ The first version worked and was judged "ordinary" by the author. The brief chan
 4. **Human playtest.**
 5. **Fail means discard.** No moving the goalposts and re-reviewing.
 
-The author could not judge how fun the game is, so bots and AI blind reviews stood in for that judgement, together with playtesting by a person. They are stand-ins: playtests with more players are what would settle it.
+Bots and AI blind reviews are stand-ins for real players: playtests with more players are what would settle it.
 
 ## 4. Attempt one: a radar over falling clouds
 
@@ -44,7 +44,7 @@ Rule: clouds hide their contents, a sweeping radar shows them for a moment, and 
 | Merges every sealed cloud | 45% |
 
 - Bots: the fixed habits lost clearly. But gambling on an unread cloud beat opening it by only about 2% for a sharp reader and 7% for an average one.
-- Human playtest of the first build: could not understand what was going on.
+- Human playtest of the first build: the rules were not understandable.
 - After reworking the first ten seconds to teach by play, the blind reviewer understood the basic rules, saw no gamble, missed the second-screen idea and would not stop.
 - **Failed.**
 
@@ -88,4 +88,4 @@ The same scripting approach was used on the game that stayed. A script played 60
 | Score earned in first / middle / last 15 s | 12% / 36% / 52% | 18% / 38% / 44% |
 | Presses per second, first / middle / last 15 s | 0.90 / 1.41 / 1.88 | 1.23 / 1.68 / 1.95 |
 
-The difficulty had been called right, so the change is mostly in the quiet opening and the end stays close to what it was. The author accepted the busier opening; it has not been tested with other players. The default target score was then set to 10,000, which about 40% of simulated average players and 99% of good ones pass.
+The difficulty was meant to stay, so the change is mostly in the quiet opening and the end stays close to what it was. The busier opening has not been tested with other players. The default target score was then set to 10,000, which about 40% of simulated average players and 99% of good ones pass.

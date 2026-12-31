@@ -30,12 +30,17 @@ A booth game has to be understood in a few seconds, end fast so the line keeps m
 
 Plain HTML, CSS and JavaScript ES modules with the Canvas 2D API and Web Audio. No framework, no build step, no runtime dependency. All art is drawn in code and all sound is synthesized.
 
-Every agent session ran in **JetBrains Air** inside **WebStorm 2026.3**:
+The game was built in **JetBrains Air** inside **WebStorm 2026.3**. What each JetBrains tool did:
+
+- **JetBrains Air** ran the agent sessions (Claude Agent, Codex and Junie) in parallel on one project.
+- **Junie** built the attract demo, the staff panel and all of the sound.
+- **WebStorm** held the project and Air in one window, and its built-in web server runs the game during development.
+
+How the sessions fitted together:
 
 - A shared rule file (`.junie/AGENTS.md`), a design (`docs/DESIGN.md`) and an interface contract (`docs/CONTRACT.md`) gave each part of the game its own folder.
-- Three sessions then worked side by side in one working copy: the game core (Claude Agent), the leaderboard and spectator board (Codex), and attract mode, staff panel and sound (**Junie**).
+- Three sessions then worked side by side in one working copy: the game core (Claude Agent), the leaderboard and spectator board (Codex), and attract mode, staff panel and sound (Junie).
 - A fourth session integrated the parts, played the whole flow in a headless browser with the spectator window open, and fixed what it found.
-- WebStorm's built-in web server runs the game during development.
 
 The author chose the idea, set the difficulty and decided that the score never drops below zero. Fun was judged with bots, AI blind reviews and a little human playtesting.
 

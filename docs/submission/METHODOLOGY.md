@@ -2,6 +2,19 @@
 
 How Cloud Control Tower was designed, built and checked. The longer log, with numbers, is in [AI_SHOWCASE.md](../AI_SHOWCASE.md).
 
+## The category challenge, and the answer
+
+Category 3 asks for a mini game for an event booth. Each need of a booth was turned into a design rule:
+
+| A booth needs | What the game does |
+|---|---|
+| Passers-by who understand it at a glance | The idle screen shows every move with a ghost hand and the real game art. Shape, color, motion and sound carry the rules, with no reading during play. |
+| A line that keeps moving | A round lasts 45 seconds, initials are skipped after 10 seconds, and the screen returns to the demo when nobody plays. |
+| A reason to play again | A leaderboard, a target score, and a result screen that shows the points missing to pass the next player. |
+| Something for the crowd to watch | A second window for a big screen follows the round live. |
+| Little work for staff | One hidden panel sets the target, round length and sound, and resets or exports the board. |
+| Any machine, unreliable network | Static files in a browser, played by keys, mouse or touch. It reloads offline after the first load, and scores stay on the booth machine. |
+
 ## 1. Constraints first
 
 The brief was written before any code, in files that every agent reads:
@@ -30,7 +43,7 @@ A failed idea stays on a local branch and the published game stays as it was.
 
 ## 5. Human decisions
 
-The author chose the idea, kept the difficulty, set the score floor at zero and decided what to publish. The author could not judge how fun the game is, so bots and AI blind reviews stood in for that judgement, together with playtesting by a person.
+The author chose the idea, kept the difficulty, set the score floor at zero and decided what to publish. Bots and AI blind reviews gave evidence for those decisions, together with playtesting by a person.
 
 ## Limits
 
