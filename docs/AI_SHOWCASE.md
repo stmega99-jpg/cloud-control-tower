@@ -74,3 +74,16 @@ Rule: no falling and no timer. Clue bars say how many bugs a group of parcels ho
 ## 7. What this is good for
 
 Agents make building cheap, which makes it tempting to ship whatever was built. A pass condition written in advance, a reviewer with no context and a branch that can be abandoned cost little and keep that from happening.
+
+## 8. Back to the published game: measure, then polish
+
+The same scripting approach was used on the game that stayed. A script played 600 rounds per setting and player skill before any number was changed.
+
+| Good player | Before | After |
+|---|---|---|
+| Clouds on screen, average | 1.7 | 2.4 |
+| Time with one cloud or none | 37% | 16% |
+| Score earned in first / middle / last 15 s | 12% / 36% / 52% | 18% / 38% / 44% |
+| Presses per second, first / middle / last 15 s | 0.90 / 1.41 / 1.88 | 1.23 / 1.68 / 1.95 |
+
+The human had called the difficulty right, so the change is mostly in the quiet opening and the end stays close to what it was. A human still has to confirm that by playing.

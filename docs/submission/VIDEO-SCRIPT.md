@@ -9,7 +9,7 @@ English captions, no narration needed. Upload to YouTube as public or unlisted a
 | 1 | 0:00-0:06 | Title card | Cloud Control Tower: a 45-second booth game | draft |
 | 2 | 0:06-0:18 | Attract mode | An idle screen that teaches by showing. Any lane starts. | draft |
 | 3 | 0:18-1:05 | One full round: countdown and play | Blue: land it in the ring. Red: throw it back before it lands. / Streaks multiply your score. The sky speeds up. | draft; better: a person playing, filmed with hands visible |
-| 4 | 1:05-1:18 | Result and initials | Score, rank and three initials. Then the next player. | draft |
+| 4 | 1:05-1:18 | Result and initials | Score, rank, and the points missing to pass the next player. | draft |
 | 5 | 1:18-1:32 | Spectator board during a round | A second screen for the crowd follows the round live. | draft |
 | 6 | 1:32-1:42 | Staff panel | Staff set a target score and round length, and export the board. | draft |
 | 7 | 1:42-2:00 | **JetBrains Air in WebStorm with the parallel sessions** | Built by parallel agents in JetBrains Air inside WebStorm: Claude Agent, Codex and Junie, each owning one folder. | **record by hand** (the draft shows the git history instead) |

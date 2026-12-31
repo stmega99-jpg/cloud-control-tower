@@ -19,9 +19,10 @@ A booth game has to be understood in a few seconds, end fast so the line keeps m
 ## What it does
 
 - Cloud agents fly down three lanes. A round blue cloud is clean work: press when it is inside the landing ring. A spiky red storm is a bug: press before it lands to throw it back.
-- Gold clouds are rare and worth more. A combo multiplier rewards a clean streak, and the sky gets faster every ten seconds.
+- Gold clouds are rare and worth more. A combo multiplier grows every five clean actions (up to x4), and the sky gets faster every ten seconds.
 - No reading is needed during play. Meaning comes from shape, color, motion and sound, and red and blue also differ in shape.
-- One action per lane: three keys, or three touch areas on a phone or tablet.
+- One action per lane: three keys, or three touch areas. On a phone held in landscape both thumbs work at once, side bars included; held upright, a turning-phone icon asks for a turn.
+- The result screen shows what to beat next, without words: an arrow, the points missing and the place they would buy. The leader gets a crown.
 - A leaderboard with three initials, a second window for a big screen that follows the current round, and a hidden staff panel (target score, round length, sound, board reset and export).
 - Runs from static files with no server code, no tracking and no accounts. After the first load it also reloads without a network.
 

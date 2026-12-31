@@ -25,6 +25,8 @@ Booth staff: `Shift`+`Ctrl`+`S` opens the settings panel (target score, round le
 | Middle | `S`, `2` or `Down` | press the middle third |
 | Right | `D`, `3` or `Right` | press the right third |
 
+On a phone, play in landscape; the black side bars count for the outer lanes.
+
 ## At the booth
 
 - The game starts an attract demo by itself and returns to it when nobody is playing.

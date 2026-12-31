@@ -10,7 +10,8 @@ import { launch, serve, sleep } from './browser.mjs';
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const OUT = path.join(ROOT, 'media');
 const SHOTS = path.join(OUT, 'shots');
-fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+for (const name of fs.readdirSync(OUT)) fs.rmSync(path.join(OUT, name), { recursive: true, force: true }); // keep the folder: it may be open
 fs.mkdirSync(SHOTS, { recursive: true });
 
 const ffmpeg = (args) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args], { cwd: OUT });
@@ -33,7 +34,7 @@ async function card(browser, name, title, lines, seconds, caption = '', style = 
   const html = `<body style="margin:0;width:1920px;height:1080px;display:flex;flex-direction:column;justify-content:center;align-items:center;
     background:linear-gradient(#0d1536,#1f2f73 60%,#5a4b9c);color:#f4f9ff;font:40px system-ui,'Segoe UI',sans-serif;text-align:center">
     <h1 style="font-size:96px;margin:0 0 40px">${esc(title)}</h1>
-    ${lines.map((line) => `<div style="margin:10px 80px;white-space:pre;${style}">${esc(line)}</div>`).join('')}</body>`;
+    ${lines.map((line) => `<div style="margin:${style ? 3 : 10}px 80px;white-space:pre;${style}">${esc(line)}</div>`).join('')}</body>`;
   const page = await browser.open(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
   await page.shot(path.join(SHOTS, `${name}.png`));
   still(name, path.join(SHOTS, `${name}.png`), seconds, caption);
@@ -67,8 +68,8 @@ try {
   const before = fs.readFileSync(path.join(ROOT, 'tools', 'demo-player.js'), 'utf8');
   const game = await browser.open(server.url, { before });
   // A target score and a few obviously made-up entries, so the boards are not empty.
-  await game.evaluate(`localStorage.setItem('cc.config.v1', JSON.stringify({ targetScore: 9000 }));
-    localStorage.setItem('cc.board.v1', JSON.stringify([['CPU', 12400, 41], ['BOT', 8100, 27], ['DEM', 5200, 18]]
+  await game.evaluate(`localStorage.setItem('cc.config.v1', JSON.stringify({ targetScore: 15000 }));
+    localStorage.setItem('cc.board.v1', JSON.stringify([['CPU', 26000, 60], ['BOT', 21500, 48], ['DEM', 8200, 18]]
       .map(([initials, score, bestCombo], i) => ({ initials, score, bestCombo, ts: Date.now() - 60000 * (i + 1) }))));
     location.reload()`);
   await sleep(1500);
@@ -115,7 +116,7 @@ try {
       [3.5, 13, 'Blue: press when it is inside the ring. Red: throw it back before it lands.'],
       [15, 27, 'A clean streak multiplies the score. The sky speeds up.'],
       [29, 40, 'Three lanes, one action each: keys or touch. No reading needed.'],
-      [49, 57, 'Score, rank and three initials. Then the next player.'],
+      [49, 57, 'Score, rank, and the points missing to pass the next player.'],
     ],
   });
   await board.shot(path.join(SHOTS, 'spectator.png'));
@@ -154,7 +155,7 @@ try {
   const rows = log.trim().split('\n').map((row) => {
     const [subject, by] = row.split('\t');
     const author = by ? by.replace(/\s*<[^>]*>/g, '') : 'Codex';
-    return `${subject.slice(0, 52).padEnd(54)}${author}`;
+    return `${subject.slice(0, 52).padEnd(54)}${author.padEnd(18)}`;
   });
   await card(browser, '06-built', 'Built by parallel agents', ['JetBrains Air inside WebStorm 2026.3', '', ...rows], 12,
     'Claude Agent, Codex and Junie worked side by side, each in its own folder.', 'font:26px Consolas,monospace');
