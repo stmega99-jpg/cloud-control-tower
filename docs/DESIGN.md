@@ -16,7 +16,8 @@ Booths need a game anyone understands in 5 seconds, that ends fast so the line m
   - If a red reaches the ring = bug merged: -50, combo resets, short screen glitch + shake.
 - Gold cloud (rare, from 15 s on): long shape; land it in the ring for +300.
 - If two clouds are in one lane, a press acts on the lowest one.
-- Combo multiplier: x1 (0-9), x2 (10-19), x3 (20-29), x4 (30+).
+- Combo multiplier: x1 (0-4), x2 (5-9), x3 (10-14), x4 (15+).
+- The sky is busy from the start: usually two or three clouds are on screen.
 - Difficulty ramps every 10 s: faster fall, more clouds, more reds, sometimes two lanes at once.
 - Spawning is seeded per round so a round is fair but not identical.
 - Score never goes below 0.
@@ -25,7 +26,7 @@ Booths need a game anyone understands in 5 seconds, that ends fast so the line m
 1. Attract mode (idle): auto-playing demo round with a ghost hand, top-5 board, "press any lane" pulse. Returns here after 20 s idle anywhere.
 2. Countdown 3-2-1 (shapes, not words).
 3. Play 45 s. HUD: score, combo, timer ring, target score line (if set).
-4. Result: score count-up, best combo, rank on today's board, beat-the-target burst.
+4. Result: score count-up, best combo, rank on today's board, beat-the-target burst, and the points still missing to pass the next player (a crown for the leader).
 5. Initials: 3 letters picked with the lane keys (left/right = change, middle = next). Skip after 10 s.
 6. Back to attract.
 
@@ -33,6 +34,7 @@ Booths need a game anyone understands in 5 seconds, that ends fast so the line m
 - Local leaderboard (top 50) saved in the browser (localStorage). Today and All-time views.
 - Spectator board: second window (spectator.html) for a big screen: live score of the current round, top 10, last 5 results. Updates through BroadcastChannel.
 - Staff panel: opened with Shift+Ctrl+S. Set target score and its label icon, round length (default 45), sound on/off, reset today's board (with confirm), export board as JSON.
+- Phones: landscape, both thumbs; the whole screen takes presses, including the side bars. Held upright, a turning-phone icon asks for a turn.
 - Sound: short synth effects with Web Audio (no files). Mute button.
 
 ## Not in scope

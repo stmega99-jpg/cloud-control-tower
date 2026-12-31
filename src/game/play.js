@@ -4,7 +4,7 @@ import {
 import { createEffects } from './effects.js';
 import { createRound } from './round.js';
 import { multiplier } from './rules.js';
-import { GOOD_PX, LANES, RING_Y } from './tuning.js';
+import { COMBO_STEP, GOOD_PX, LANES, RING_Y } from './tuning.js';
 
 const LIVE_INTERVAL = 0.1; // at most 10 "live" messages per second
 const OUTRO_SECONDS = 1;
@@ -78,15 +78,15 @@ export function createScene(ctx) {
     g.arc(960, 68, 48 + (hurry ? 4 * Math.abs(Math.sin(round.time * Math.PI)) : 0), -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left);
     g.stroke();
 
-    // Combo: number, multiplier and ten lights that fill up to the next multiplier
+    // Combo: number, multiplier and lights that fill up to the next multiplier
     const factor = multiplier(round.combo);
     const color = lost > 0 ? COLORS.red : COMBO_COLORS[factor - 1];
     drawText(g, `×${factor}`, 1850, 68, 76 + 20 * pulse, color, 'right');
     if (round.combo > 0) drawText(g, String(round.combo), 1690, 46, 56 + 14 * pulse, color, 'right');
-    const lit = factor === 4 ? 10 : round.combo % 10;
-    for (let i = 0; i < 10; i++) {
+    const lit = factor === 4 ? COMBO_STEP : round.combo % COMBO_STEP;
+    for (let i = 0; i < COMBO_STEP; i++) {
       g.fillStyle = i < lit ? color : COLORS.dim;
-      circle(g, 1420 + i * 30, 104, 10);
+      circle(g, 1690 - (COMBO_STEP - 1 - i) * 44, 104, 14);
       g.fill();
     }
   }

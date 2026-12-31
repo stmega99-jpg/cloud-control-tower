@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { judgeFall, judgePress, multiplier } from '../src/game/rules.js';
+import { judgeFall, judgePress, multiplier, nextRank } from '../src/game/rules.js';
 import { createRound } from '../src/game/round.js';
 import { levelAt, planSpawns, speedAt } from '../src/game/spawner.js';
 import { GOOD_PX, LEVELS, MIN_LANE_GAP_PX, PERFECT_PX, RING_Y } from '../src/game/tuning.js';
@@ -83,22 +83,30 @@ test('scoring: penalties never take the score below zero', () => {
   assert.equal(round.score, 100); // no hidden debt to pay back
 });
 
-test('combo multiplier: steps at 10, 20 and 30, then stays x4', () => {
-  const expected = { 0: 1, 9: 1, 10: 2, 19: 2, 20: 3, 29: 3, 30: 4, 99: 4 };
+test('combo multiplier: steps at 5, 10 and 15, then stays x4', () => {
+  const expected = { 0: 1, 4: 1, 5: 2, 9: 2, 10: 3, 14: 3, 15: 4, 99: 4 };
   for (const [combo, value] of Object.entries(expected)) assert.equal(multiplier(Number(combo)), value);
 });
 
 test('combo multiplier: applies to gains, not to penalties', () => {
   const round = roundWith();
-  for (let i = 0; i < 9; i++) hit(round);
-  assert.equal(round.score, 900);
-  assert.equal(hit(round).levelUp, true); // the 10th hit still pays x1 and turns x2 on
-  assert.equal(round.score, 1000);
+  for (let i = 0; i < 4; i++) hit(round);
+  assert.equal(round.score, 400);
+  assert.equal(hit(round).levelUp, true); // the 5th hit still pays x1 and turns x2 on
+  assert.equal(round.score, 500);
   assert.equal(hit(round).points, 200);
   assert.equal(hit(round, 'red', 400).points, 120);
   assert.equal(hit(round, 'gold').points, 600);
   assert.equal(hit(round, 'blue', 400).points, -30);
-  assert.deepEqual([round.combo, round.bestCombo, round.perfects, round.bounced], [0, 13, 12, 1]);
+  assert.deepEqual([round.combo, round.bestCombo, round.perfects, round.bounced], [0, 8, 7, 1]);
+});
+
+test('next rank: the smallest gain that passes the player above', () => {
+  assert.equal(nextRank([], 500), null);
+  assert.equal(nextRank([100, 200], 500), null);
+  assert.deepEqual(nextRank([900, 700, 100], 500), { gap: 210, rank: 2 });
+  assert.deepEqual(nextRank([900, 500], 500), { gap: 10, rank: 2 }); // an earlier equal score stays ahead
+  assert.deepEqual(nextRank([700, 700, 300], 500), { gap: 210, rank: 1 }); // passing a tie passes both
 });
 
 test('lowest-cloud rule: a press takes the lowest cloud of that lane only', () => {

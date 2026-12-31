@@ -18,12 +18,15 @@ export const SPEED_BLEND_SECONDS = 1; // the fall speed glides to the next level
 
 // One row per 10 s of play. The last row also covers longer rounds.
 export const LEVELS = [
-  { speed: 400, interval: 1.05, red: 0.20, double: 0.00 },
-  { speed: 470, interval: 0.85, red: 0.28, double: 0.08 },
-  { speed: 550, interval: 0.72, red: 0.34, double: 0.14 },
-  { speed: 630, interval: 0.62, red: 0.40, double: 0.20 },
-  { speed: 700, interval: 0.55, red: 0.45, double: 0.25 },
+  { speed: 330, interval: 0.72, red: 0.20, double: 0.00 },
+  { speed: 400, interval: 0.66, red: 0.28, double: 0.08 },
+  { speed: 480, interval: 0.62, red: 0.34, double: 0.12 },
+  { speed: 570, interval: 0.58, red: 0.40, double: 0.18 },
+  { speed: 670, interval: 0.55, red: 0.45, double: 0.24 },
 ];
+
+// Hits in a row for each step of the score multiplier.
+export const COMBO_STEP = 5;
 
 export const INTERVAL_JITTER = 0.15; // +-15 %
 export const MIN_LANE_GAP_PX = 340; // between two clouds in one lane

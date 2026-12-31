@@ -1,7 +1,7 @@
 import { loadBoard } from '../shared/storage.js';
 import { COLORS, COMBO_COLORS, circle, drawCloud, drawIcon, drawScenery, drawText } from './art.js';
 import { createEffects } from './effects.js';
-import { multiplier } from './rules.js';
+import { multiplier, nextRank } from './rules.js';
 
 const COUNT_SECONDS = 1.6;
 const LOCK_SECONDS = 0.6; // presses left over from the round must not skip the result
@@ -9,15 +9,45 @@ const AUTO_SECONDS = 9; // moves on by itself, so the score is not lost to the i
 const BURST_EVERY = 0.45;
 const BURSTS = 5;
 
-function rankToday(score) {
+function todayScores() {
   const today = new Date().toDateString();
-  return 1 + loadBoard().filter((e) => new Date(e.ts).toDateString() === today && e.score >= score).length;
+  return loadBoard().filter((e) => new Date(e.ts).toDateString() === today).map((e) => e.score);
+}
+
+// The reason to play again, without words: an up arrow, the points still missing and
+// the place they would buy. The leader gets a crown.
+function drawNextRank(g, next, time) {
+  const y = 982;
+  if (!next) {
+    drawIcon(g, 'crown', 960, y - 4 * Math.abs(Math.sin(time * 3)), 52, COLORS.gold);
+    return;
+  }
+  const lift = 8 * Math.abs(Math.sin(time * 3));
+  g.fillStyle = COLORS.gold;
+  g.beginPath();
+  g.moveTo(690, y - 46 - lift);
+  g.lineTo(736, y + 6 - lift);
+  g.lineTo(708, y + 6 - lift);
+  g.lineTo(708, y + 40 - lift);
+  g.lineTo(672, y + 40 - lift);
+  g.lineTo(672, y + 6 - lift);
+  g.lineTo(644, y + 6 - lift);
+  g.closePath();
+  g.fill();
+  drawText(g, `+${next.gap}`, 920, y, 100, COLORS.gold);
+  // A small podium with the place to be won
+  g.fillStyle = COLORS.white;
+  g.fillRect(1125, y, 34, 30);
+  g.fillRect(1159, y - 24, 34, 54);
+  g.fillRect(1193, y + 12, 34, 18);
+  drawText(g, String(next.rank), 1250, y, 80, COLORS.white, 'left');
 }
 
 export function createScene(ctx) {
   const effects = createEffects();
   let result = null;
   let rank = 1;
+  let next = null;
   let time = 0;
   let countEnd = COUNT_SECONDS;
   let bursts = 0;
@@ -25,7 +55,7 @@ export function createScene(ctx) {
 
   const counted = () => time >= countEnd;
 
-  function next() {
+  function leave() {
     if (leaving) return;
     leaving = true;
     ctx.go('initials', { score: result.score, bestCombo: result.bestCombo });
@@ -39,7 +69,9 @@ export function createScene(ctx) {
   return {
     enter(params) {
       result = { score: 0, bestCombo: 0, perfects: 0, bounced: 0, merged: 0, ...params };
-      rank = rankToday(result.score);
+      const scores = todayScores();
+      rank = 1 + scores.filter((score) => score >= result.score).length;
+      next = nextRank(scores, result.score);
       time = 0;
       countEnd = COUNT_SECONDS;
       bursts = 0;
@@ -59,7 +91,7 @@ export function createScene(ctx) {
         effects.ripple(x, y, 60, 420, COLORS.gold);
         bursts += 1;
       }
-      if (time >= AUTO_SECONDS) next();
+      if (time >= AUTO_SECONDS) leave();
     },
     draw(g) {
       drawScenery(g);
@@ -116,12 +148,13 @@ export function createScene(ctx) {
         g.stroke();
         drawCloud(g, 'red', x - 20, 850, { scale: 0.5 });
       }, result.merged);
+      if (counted()) drawNextRank(g, next, time);
       effects.draw(g);
     },
     // The first press finishes the count-up, the next one moves on.
     onLane() {
       if (time < LOCK_SECONDS) return;
-      if (counted()) next();
+      if (counted()) leave();
       else countEnd = time;
     },
     onAnyKey() {},

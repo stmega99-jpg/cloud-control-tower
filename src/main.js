@@ -96,15 +96,20 @@ window.addEventListener('keydown', (e) => {
   pressLane(lane);
 });
 
-canvas.addEventListener('pointerdown', (e) => {
+// The whole window takes presses, so on a wide phone the black side bars count for
+// the outer lanes and both thumbs can rest at the screen edges.
+window.addEventListener('pointerdown', (e) => {
   lastInput = performance.now();
-  if (e.button !== 0) return;
+  const onGame = e.target === canvas || e.target === document.body || e.target === document.documentElement;
+  if (e.button !== 0 || !onGame) return; // the staff panel keeps its own presses
   const rect = canvas.getBoundingClientRect();
   const lane = Math.floor(((e.clientX - rect.left) / rect.width) * LANES);
   pressLane(Math.min(Math.max(lane, 0), LANES - 1));
 });
 
-canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+window.addEventListener('contextmenu', (e) => {
+  if (e.target === canvas || e.target === document.body) e.preventDefault(); // long press
+});
 
 // Settings changed in another window. ctx.config stays the same object.
 bus.on('config', (msg) => {
