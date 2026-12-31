@@ -1,6 +1,6 @@
 # Devpost text description
 
-Paste the sections below into the submission form. Items marked **TODO** need a human before submitting.
+The sections below are the text for the submission form.
 
 **Project name:** Cloud Control Tower
 
@@ -37,7 +37,7 @@ Every agent session ran in **JetBrains Air** inside **WebStorm 2026.3**:
 - A fourth session integrated the parts, played the whole flow in a headless browser with the spectator window open, and fixed what it found.
 - WebStorm's built-in web server runs the game during development.
 
-The human chose the idea, playtested, set the difficulty and decided that the score never drops below zero.
+The author chose the idea, set the difficulty and decided that the score never drops below zero. Fun was judged with bots, AI blind reviews and a little human playtesting.
 
 ## Challenges
 
@@ -56,4 +56,4 @@ Agents are fast at building, so the slow and valuable part is deciding what not 
 
 ## What's next
 
-Testing with real players at a booth-like setup. **TODO:** replace with what actually happens before submission.
+Testing with more players in a booth-like setup.

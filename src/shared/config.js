@@ -2,7 +2,7 @@ const KEY = 'cc.config.v1';
 
 export const DEFAULT_CONFIG = Object.freeze({
   roundSeconds: 45,
-  targetScore: null,
+  targetScore: 10000,
   targetIcon: 'star',
   sound: true,
   attractIdleSeconds: 20,

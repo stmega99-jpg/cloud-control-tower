@@ -67,9 +67,8 @@ const browser = await launch();
 try {
   const before = fs.readFileSync(path.join(ROOT, 'tools', 'demo-player.js'), 'utf8');
   const game = await browser.open(server.url, { before });
-  // A target score and a few obviously made-up entries, so the boards are not empty.
-  await game.evaluate(`localStorage.setItem('cc.config.v1', JSON.stringify({ targetScore: 15000 }));
-    localStorage.setItem('cc.board.v1', JSON.stringify([['CPU', 26000, 60], ['BOT', 21500, 48], ['DEM', 8200, 18]]
+  // A few obviously made-up entries, so the boards are not empty.
+  await game.evaluate(`localStorage.setItem('cc.board.v1', JSON.stringify([['CPU', 26000, 60], ['BOT', 21500, 48], ['DEM', 8200, 18]]
       .map(([initials, score, bestCombo], i) => ({ initials, score, bestCombo, ts: Date.now() - 60000 * (i + 1) }))));
     location.reload()`);
   await sleep(1500);

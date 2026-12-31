@@ -30,9 +30,9 @@ A failed idea stays on a local branch and the published game stays as it was.
 
 ## 5. Human decisions
 
-The human chose the idea, judged the feel, kept the difficulty, set the score floor at zero and decided what to publish.
+The author chose the idea, kept the difficulty, set the score floor at zero and decided what to publish. The author could not judge how fun the game is, so bots and AI blind reviews stood in for that judgement, together with playtesting by a person.
 
 ## Limits
 
 - The bot and blind-review checks are stand-ins, not real players. A blind review by an AI shows what is unreadable, not what is fun.
-- **TODO:** describe human playtests done before submission, or state that there were few.
+- So far the only human playtests were the author's own, and none were at a real booth.

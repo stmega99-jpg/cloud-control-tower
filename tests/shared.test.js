@@ -19,7 +19,7 @@ const entry = (score, extra = {}) => ({ initials: 'ABC', score, bestCombo: 1, ts
 
 test('config: defaults match the contract', () => {
   assert.deepEqual(loadConfig(), {
-    roundSeconds: 45, targetScore: null, targetIcon: 'star', sound: true, attractIdleSeconds: 20,
+    roundSeconds: 45, targetScore: 10000, targetIcon: 'star', sound: true, attractIdleSeconds: 20,
   });
 });
 

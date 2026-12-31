@@ -18,7 +18,7 @@ English captions, no narration needed. Upload to YouTube as public or unlisted a
 
 ## Shots only a person can record
 
-- **Air sessions (shot 7):** open Air in WebStorm, show the session list with the Claude Agent, Codex and Junie sessions, then scroll one of them. 15 seconds. Close anything that shows your name, email or other projects.
+- **Air sessions (shot 7):** open Air in WebStorm, show the session list with the Claude Agent, Codex and Junie sessions, then scroll one of them. 15 seconds. Close anything private first.
 - **Tests (shot 8):** run `node --test` in the WebStorm terminal. 8 seconds.
 - **A real player (shot 3, optional):** a phone held in landscape with both thumbs, or a laptop. Ask before filming anyone, and keep faces out.
 

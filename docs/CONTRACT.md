@@ -26,7 +26,7 @@ Export `drawTopBoard(g, x, y, count)` for the attract scene. Session 0 creates a
 
 ## Config (src/shared/config.js)
 localStorage key "cc.config.v1":
-`{ roundSeconds:45, targetScore:null, targetIcon:"star", sound:true, attractIdleSeconds:20 }`
+`{ roundSeconds:45, targetScore:10000, targetIcon:"star", sound:true, attractIdleSeconds:20 }`
 Export `loadConfig()`, `saveConfig(cfg)`, `DEFAULT_CONFIG`.
 
 ## Leaderboard storage (src/shared/storage.js)

@@ -33,7 +33,7 @@ Booths need a game anyone understands in 5 seconds, that ends fast so the line m
 ## Booth features
 - Local leaderboard (top 50) saved in the browser (localStorage). Today and All-time views.
 - Spectator board: second window (spectator.html) for a big screen: live score of the current round, top 10, last 5 results. Updates through BroadcastChannel.
-- Staff panel: opened with Shift+Ctrl+S. Set target score and its label icon, round length (default 45), sound on/off, reset today's board (with confirm), export board as JSON.
+- Staff panel: opened with Shift+Ctrl+S. Set target score (10000 unless changed, blank for none) and its label icon, round length (default 45), sound on/off, reset today's board (with confirm), export board as JSON.
 - Phones: landscape, both thumbs; the whole screen takes presses, including the side bars. Held upright, a turning-phone icon asks for a turn.
 - Sound: short synth effects with Web Audio (no files). Mute button.
 

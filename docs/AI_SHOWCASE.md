@@ -4,7 +4,7 @@ Material for an article about how this game was made. All work described here ha
 
 ## The short version
 
-A working booth game took about 40 minutes of parallel agent work. Two attempts to make it more interesting were then built, measured and thrown away, because they failed a test whose pass condition was written first. The published game stayed exactly as it was until an idea could beat it.
+A working booth game took about 40 minutes of parallel agent work. Two attempts to make it more interesting were then built, measured and thrown away, because they failed a test whose pass condition was written first. Neither replaced the published game, which was polished instead.
 
 ## 1. Build: four sessions, one folder
 
@@ -14,7 +14,7 @@ A working booth game took about 40 minutes of parallel agent work. Two attempts 
 | 00:28-00:47 | Claude Agent, Codex, Junie, side by side | Game core; leaderboard and spectator board; attract mode, staff panel, sound |
 | 01:04 | Claude Agent | Integration: full flow in headless Chrome with the spectator window open |
 
-Times are UTC+9, from the git history. All sessions ran in JetBrains Air inside WebStorm 2026.3.
+Times are from the git history. All sessions ran in JetBrains Air inside WebStorm 2026.3.
 
 What made parallel work in one folder possible: one rule file every agent reads, one folder per session, and a written contract for scene interface, messages and storage.
 
@@ -22,7 +22,7 @@ What the integration pass still found, none of it visible inside a single part: 
 
 ## 2. The verdict nobody wanted
 
-The first version worked and was judged "ordinary" by the human. The brief changed from "add features" to "change the play". Plans were written, and one agent was asked to attack them. A two-player co-op design lost in a paper test: one of the two roles had nothing to do for about two thirds of the round.
+The first version worked and was judged "ordinary" by the author. The brief changed from "add features" to "change the play". Plans were written, and one agent was asked to attack them. A two-player co-op design lost in a paper test: one of the two roles had nothing to do for about two thirds of the round.
 
 ## 3. The method for new ideas
 
@@ -31,6 +31,8 @@ The first version worked and was judged "ordinary" by the human. The brief chang
 3. **Blind review.** A fresh agent with no project context gets only a silent ten-second recording and stills with neutral file names. It says what the game is, what it cannot tell, and whether it would stop at a booth.
 4. **Human playtest.**
 5. **Fail means discard.** No moving the goalposts and re-reviewing.
+
+The author could not judge how fun the game is, so bots and AI blind reviews stood in for that judgement, together with playtesting by a person. They are stand-ins: playtests with more players are what would settle it.
 
 ## 4. Attempt one: a radar over falling clouds
 
@@ -86,4 +88,4 @@ The same scripting approach was used on the game that stayed. A script played 60
 | Score earned in first / middle / last 15 s | 12% / 36% / 52% | 18% / 38% / 44% |
 | Presses per second, first / middle / last 15 s | 0.90 / 1.41 / 1.88 | 1.23 / 1.68 / 1.95 |
 
-The human had called the difficulty right, so the change is mostly in the quiet opening and the end stays close to what it was. A human still has to confirm that by playing.
+The difficulty had been called right, so the change is mostly in the quiet opening and the end stays close to what it was. The author accepted the busier opening; it has not been tested with other players. The default target score was then set to 10,000, which about 40% of simulated average players and 99% of good ones pass.
