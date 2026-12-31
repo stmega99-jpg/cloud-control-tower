@@ -25,9 +25,23 @@ Booth staff: `Shift`+`Ctrl`+`S` opens the settings panel (target score, round le
 | Middle | `S`, `2` or `Down` | press the middle third |
 | Right | `D`, `3` or `Right` | press the right third |
 
-## Tests
+## At the booth
+
+- The game starts an attract demo by itself and returns to it when nobody is playing.
+- The leaderboard is stored in the browser of the booth machine. Nothing is sent anywhere.
+- `Shift`+`Ctrl`+`S`: target score, round length, sound, board reset and export.
+
+## Tests and tools
 
 With Node.js installed, run `node --test`.
+
+`node tools/make-video.mjs` (needs Chrome and ffmpeg) lets an automated player run the game and builds a draft demo video in `media/`. The tool is not part of the game.
+
+## Documents
+
+- [Game design](docs/DESIGN.md) and [shared contract](docs/CONTRACT.md)
+- [Methodology](docs/submission/METHODOLOGY.md), [description text](docs/submission/DESCRIPTION.md), [video script](docs/submission/VIDEO-SCRIPT.md)
+- [How the AI agents were used, with numbers](docs/AI_SHOWCASE.md)
 
 ## How JetBrains tools were used
 
